@@ -1,0 +1,10 @@
+IMG_001.jpg -> vacation_001.jpg
+IMG_002.png -> vacation_002.png
+Screenshot 2026-12-01.png -> vacation_003.png
+noext -> vacation_004
+notes.txt -> vacation_005.txt
+photos_backup.zip -> vacation_006.zip
+照片1.jpg -> vacation_007.jpg
+照片10.jpg -> vacation_008.jpg
+照片2.jpg -> vacation_009.jpg
+照片3.jpg -> vacation_010.jpg
