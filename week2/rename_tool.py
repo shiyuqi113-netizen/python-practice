@@ -40,7 +40,7 @@
 
 # ↓↓↓ 从这里开始写 ↓↓↓
 from pathlib import Path
-DRY_RUN = False  # True 只打印不动文件；False 才真的改
+DRY_RUN = True  # True 只打印不动文件；False 才真的改
 folder = Path(__file__).parent / "rename_demo"
 names = sorted([p.name for p in folder.iterdir() if p.is_file()])
 success_count = 0
