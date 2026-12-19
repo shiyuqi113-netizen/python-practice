@@ -45,11 +45,26 @@ python temperature.py
 6. **多输出一组换算为什么算 scope creep。** 需求只要求我换算成另一种单位，而我多输出了另外一组换算，这属于 scope creep（范围蔓延）。想加需求外的功能，先说一句问。
 7. **`sum = 10` 为什么是雷。** `sum` 是 Python 的内置函数，一个变量覆盖了内置函数的名字，之后任何地方调用 `sum(...)` 都会得到 `TypeError: 'int' object is not callable`，这就是遮蔽。
 
+### 第 2 周（2026-12-14 ~ 12-18）
+
+现在**不查资料**也能写出：
+
+- 能用 dict/list 统计一批成绩：平均分、最高分是谁、及格率；能按扩展名统计一个文件夹。（`scores_dict.py`）
+- 能写出try/except语句，try 后面囊括可能会报错的代码，接着用 except 接住可能出现的异常（`errors.py`）
+- 对文件夹中的文件进行批量重命名（`rename_tool.py`）
+
+踩过的坑（写下来防止复发）：
+
+1. **代码中文件路径要写对。** 相对路径是按敲命令时所在的目录计算的，不是按代码文件所在的目录。在 week2/ 里运行能过，在 学习看板/ 里运行就是 FileNotFoundError。所以要用 Path(__file__).parent 把基准固定在脚本所在目录。
+2. **处理日志不要写在要处理的文件夹中。** 如果把日志写在文件夹中，每执行一次都会多出一个新的文件。
+3. **except 要写具体类型，不能什么都接。**try/except 的正确原则是只捕获自己知道怎么处理的、具体的异常类型（except ValueError），不是“只接一个”。except Exception 的问题也不是“接得太多”，而是会把 NameError 这种自己写错的 bug 也吞掉，就会看到误导性的提示。
+4. **迭代器只能读一遍** csv.DictReader、文件对象 f，遍历一次就到末尾；把第二次 for 放在同一个 with 里，它会安静地一次都不执行，因此丢掉了最高分那个人的名字，而且不报错，它属于“静默失败”。
+
 ## 已知问题
 
-- 4 个交互程序在用户输入非数字、或直接回车时都会抛 `ValueError` 崩溃（`temperature.py`、`guess_number.py`、`bmi.py`、`calculator.py`）。第 2 周用 `try/except` 统一处理。
+- 4 个交互程序在用户输入非数字、或直接回车时都会抛 `ValueError` 崩溃（`temperature.py`、`guess_number.py`、`bmi.py`、`calculator.py`）。第 2 周在 `errors.py` 里练过 `try/except`，但这 4 个程序本身还没回填（待办）。
 - `temperature.py` 输入 `37 C`（数字和单位之间有空格）能跑通是**侥幸**：`float()` 本身容忍尾随空格，不是我设计出来的。
 
 ## 下一步
 
-- 第 2 周：`list` / `dict` / 文件读写 / `try/except`
+- 第 3 周：函数 / 模块 / 虚拟环境 / `requirements.txt`
