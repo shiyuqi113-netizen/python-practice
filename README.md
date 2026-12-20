@@ -23,6 +23,12 @@
 cd week1
 python temperature.py
 ```
+## 怎么跑（新机器）
+
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+
 
 ## 我学到了什么
 
