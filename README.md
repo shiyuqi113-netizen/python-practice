@@ -66,6 +66,22 @@ pip install -r requirements.txt
 3. **except 要写具体类型，不能什么都接。**try/except 的正确原则是只捕获自己知道怎么处理的、具体的异常类型（except ValueError），不是“只接一个”。except Exception 的问题也不是“接得太多”，而是会把 NameError 这种自己写错的 bug 也吞掉，就会看到误导性的提示。
 4. **迭代器只能读一遍** csv.DictReader、文件对象 f，遍历一次就到末尾；把第二次 for 放在同一个 with 里，它会安静地一次都不执行，因此丢掉了最高分那个人的名字，而且不报错，它属于“静默失败”。
 
+### 第 3 周（2026-12-19 ~ 12-22）
+
+现在**不查资料**也能写出：
+
+
+- 能写出一个完整的函数（week3/functions_basics.py）
+- 能够调用另外一个文件的函数，以及了解模块和包的概念（week3/modules_and_main.py、mylib.py、use_lib.py）
+- 能够将一个脚本拆成模块和函数（validators.py + cli.py）
+- 能建虚拟环境、装依赖、用 requirements.txt 还原环境（requirements.txt）
+
+踩过的坑（写下来防止复发）：
+
+
+1. **变量名称不要写Python内置函数名称** 变量名要与内置函数名称区分开，要不然程序出错时很难找到出错点
+2. **pip 和 python -m pip 指向不同环境** pip 不等于 venv 的 pip。 终端没激活 .venv 时敲 pip，走的是 PATH 里排在前面的 conda pip（3.12），pip freeze 吐出了 conda base 的 153 个包
+
 ## 已知问题
 
 - 4 个交互程序在用户输入非数字、或直接回车时都会抛 `ValueError` 崩溃（`temperature.py`、`guess_number.py`、`bmi.py`、`calculator.py`）。第 2 周在 `errors.py` 里练过 `try/except`，但这 4 个程序本身还没回填（待办）。
@@ -73,4 +89,4 @@ pip install -r requirements.txt
 
 ## 下一步
 
-- 第 3 周：函数 / 模块 / 虚拟环境 / `requirements.txt`
+- 第 4 周：类与对象 / pytest / Git 分支
