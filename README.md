@@ -82,6 +82,22 @@ pip install -r requirements.txt
 1. **变量名称不要写Python内置函数名称** 变量名要与内置函数名称区分开，要不然程序出错时很难找到出错点
 2. **pip 和 python -m pip 指向不同环境** pip 不等于 venv 的 pip。 终端没激活 .venv 时敲 pip，走的是 PATH 里排在前面的 conda pip（3.12），pip freeze 吐出了 conda base 的 153 个包
 
+### 第 4 周（2026-12-23 ~ 12-26）
+
+现在**不查资料**也能写出：
+
+
+- 类的规范写法，通过构造对象实例调用类中的属性和方法（`classes_basics.py`）
+- 创建git的分支以及git的merge，包括解决合并分支时产生的冲突（`git_practice.md`）
+- 构建规范的pytest文件，使用断言测试函数的正确性（`test_classes.py`）
+
+踩过的坑（写下来防止复发）：
+
+
+1. **方法不加括号**  不加括号返回的是方法对象而不是结果，程序就会报错。
+2. **两个测试同名，后一个覆盖前一个** 当测试函数正确性时，测试的名字不要同名，要不然后面的测试会覆盖前面一个测试，测试的完整性被破坏。
+3. **顶层直接跑测试代码，import 时会打印一堆** 在被测试的文件中的方法测试代码要写进if __name__ == "__main__":中，否则在测试文件中import该方法时将会打印出原来文件的测试代码，影响测试的直观性。
+
 ## 已知问题
 
 - 4 个交互程序在用户输入非数字、或直接回车时都会抛 `ValueError` 崩溃（`temperature.py`、`guess_number.py`、`bmi.py`、`calculator.py`）。第 2 周在 `errors.py` 里练过 `try/except`，但这 4 个程序本身还没回填（待办）。
@@ -89,4 +105,4 @@ pip install -r requirements.txt
 
 ## 下一步
 
-- 第 4 周：类与对象 / pytest / Git 分支
+- 第 5 周：M1 小项目 —— 命令行文件整理器（多文件 + 日志 + 测试 + README）

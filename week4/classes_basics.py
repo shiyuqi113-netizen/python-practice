@@ -88,21 +88,21 @@ class Student:
         return {"name":self.name,"score":self.score}
 
 #任务一测试
-stu1=Student("李四", 50)
-stu2=Student("张三", 90)
-stu3=Student("王五", 70)
-students=[stu1,stu2,stu3]
-for student in students:
-    print(f"{student.name} / {student.score} / {student.level()}")
+# stu1=Student("李四", 50)
+# stu2=Student("张三", 90)
+# stu3=Student("王五", 70)
+# students=[stu1,stu2,stu3]
+# for student in students:
+#     print(f"{student.name} / {student.score} / {student.level()}")
 #任务四测试
-dict_list=[stu.to_dict() for stu in students]
-for item in dict_list:
-    print(item)
+# dict_list=[stu.to_dict() for stu in students]
+# for item in dict_list:
+#     print(item)
 #任务五测试
-s1=Student("张三",90)
-s2=Student("李四",50)
-s1.score =100
-print(s2.score)
+# s1=Student("张三",90)
+# s2=Student("李四",50)
+# s1.score =100
+# print(s2.score)
 
 #任务二
 class BankAccount:
@@ -119,10 +119,10 @@ class BankAccount:
         else:
             print("余额不足")
 #任务二测试
-acc = BankAccount("老王", 100)
-acc.deposit(50)
-acc.withdraw(200)
-acc.withdraw(80)
+# acc = BankAccount("老王", 100)
+# acc.deposit(50)
+# acc.withdraw(200)
+# acc.withdraw(80)
 
 #任务三
 class Employee:
@@ -136,11 +136,11 @@ class Manager(Employee):
     def show_team(self):
         print(f"管理团队人数为：{self.team_size}")
 #任务三测试
-em=Employee("张三",1000)
-print(f"姓名：{em.name},薪水：{em.salary}")
-ma=Manager("李四",5000,20)
-print(f"姓名：{ma.name},薪水：{ma.salary}")
-ma.show_team()
+# em=Employee("张三",1000)
+# print(f"姓名：{em.name},薪水：{em.salary}")
+# ma=Manager("李四",5000,20)
+# print(f"姓名：{ma.name},薪水：{ma.salary}")
+# ma.show_team()
 
 #任务六
 class Song:
@@ -154,7 +154,7 @@ def cal_duration(song_list):
         total+=song.duration
     print(f"播放列表总时长为：{total}")
 #任务六测试
-songs = [Song("晴天", "周杰伦", 240),Song("稻香", "周杰伦", 223)]
-cal_duration(songs)
+# songs = [Song("晴天", "周杰伦", 240),Song("稻香", "周杰伦", 223)]
+# cal_duration(songs)
 
         
