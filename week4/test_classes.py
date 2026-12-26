@@ -21,13 +21,17 @@ def test_deposit():
     ba.deposit(50)
     assert ba.balance == 150
 
-def test_withdraw1():
+def test_withdraw_success():
     ba = BankAccount("li",150)
     ba.withdraw(80)
     assert ba.balance == 70
 
-def test_withdraw2():
+def test_withdraw_insufficient():
     ba = BankAccount("li",150)
     ba.withdraw(200)
     assert ba.balance == 150
+
+def test_balance():
+    ba =BankAccount("li")
+    assert ba.balance == 0
     
