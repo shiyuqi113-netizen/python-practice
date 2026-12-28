@@ -25,3 +25,24 @@
 # ↓↓↓ 从这里开始写 ↓↓↓
 s = "egg"
 t = "add"
+def isIsomorphic(s,t):
+    if len(s) != len(t):
+        return False
+    s_dict = {}
+    t_dict = {}
+    for a,b in zip(s,t):
+        if a in s_dict:
+            if s_dict[a] != b:
+                return False
+        else:
+            s_dict[a] = b
+        if b in t_dict:
+            if t_dict[b] != a:
+                return False
+        else:
+            t_dict[b] = a
+    return True
+
+print(isIsomorphic(s,t))
+        
+

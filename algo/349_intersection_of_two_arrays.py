@@ -20,3 +20,25 @@
 # ↓↓↓ 从这里开始写 ↓↓↓
 nums1 = [1, 2, 2, 1]
 nums2 = [2, 2]
+#方法A
+def intersectionA(nums1,nums2):
+    s1 = set(nums1)
+    s2 = set(nums2)
+    return list(s1 & s2)
+#方法B
+def intersectionB(nums1,nums2):
+    num_dict = {}
+    result = []
+    for num in nums1:
+        num_dict[num] = True
+    seen = set()
+    for num in nums2:
+        if num in num_dict and num not in seen:
+            result.append(num)
+            seen.add(num)
+    return result
+
+print(intersectionA(nums1,nums2))
+print(intersectionB(nums1,nums2))
+    
+
