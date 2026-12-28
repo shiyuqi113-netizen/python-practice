@@ -1,5 +1,7 @@
 from organizer.planner import plan_by_extension,plan_by_date
 import os, datetime
+import tempfile
+from pathlib import Path
 
 
 
@@ -34,3 +36,27 @@ def test_plan_by_date(tmp_path):
     os.utime(p, (ts, ts))                 # 把修改时间设成 2025-01-15
     plan = plan_by_date(tmp_path)
     assert plan[0][1].parent.name == "2025-01"
+
+def test_plan_multiple_mixed(tmp_path):
+    (tmp_path / "a.jpg").write_text("x")
+    (tmp_path / "b.txt").write_text("x")
+    (tmp_path / "c.py").write_text("print(1)")
+    (tmp_path / "noext").write_text("x")
+    plan = plan_by_extension(tmp_path)
+    assert len(plan) == 4
+    dsts = {src.name: dst for src, dst in plan}   # 名字 → 目标，方便按名字查
+    assert dsts["a.jpg"].parent.name == "图片"
+    assert dsts["b.txt"].parent.name == "文档"
+    assert dsts["c.py"].parent.name == "代码"
+    assert dsts["noext"].parent.name == "其他"
+
+def test_plan_by_date_filename(tmp_path):
+    p = tmp_path / "report.txt"
+    p.write_text("x")
+    ts = datetime.datetime(2025, 1, 15).timestamp()
+    os.utime(p, (ts, ts))
+    plan = plan_by_date(tmp_path)
+    assert len(plan) == 1
+    src, dst = plan[0]
+    assert dst.name == "report.txt"      # 文件名不变
+    assert dst.parent.name == "2025-01"  # 进的是年月文件夹

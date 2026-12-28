@@ -25,3 +25,19 @@ def test_execute_skips_existing(tmp_path):
 def test_missing_folder(tmp_path):
     with pytest.raises(FileNotFoundError):
         plan_by_extension(tmp_path / "nope")
+
+def test_execute_mixed(tmp_path):
+    a = tmp_path / "a.jpg"
+    a.write_text("x")
+    b = tmp_path / "b.txt"
+    b.write_text("y")
+    dst_a = tmp_path / "图片" / "a.jpg"        # 目标不存在 → 应移动
+    dst_b = tmp_path / "文档" / "b.txt"
+    dst_b.parent.mkdir()
+    dst_b.write_text("old")                    # 目标已存在 → 应跳过
+
+    moved, skipped, failed = execute_plan([(a, dst_a), (b, dst_b)])
+
+    assert (moved, skipped, failed) == (1, 1, 0)
+    assert dst_a.exists() and not a.exists()      # 移走了
+    assert b.exists() and dst_b.read_text() == "old"  # 跳过，原封不动
