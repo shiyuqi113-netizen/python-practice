@@ -102,35 +102,31 @@ pip install -r requirements.txt
 
 现在**不查资料**也能写出：
 
-<!-- TODO: 写 3 条。每条写「能独立写出什么」并挂上对应文件，不要写感想 -->
 
-- TODO：……
-- TODO：……
-- TODO：……
+- 能写一个多文件的命令行工具（`file-organizer`）
+- 能用 argparse 解析参数（`cli.py`）
+- 能写 pytest 覆盖“状态变化”（`test_executor.py`，`test_planner.py`，`test_rules.py`）
 
 踩过的坑（写下来防止复发）：
 
-<!-- TODO: 写 2~4 条。每条格式：**一句话标题。** 现象 + 原因 + 改法 -->
 
-1. **TODO 标题。** TODO：……
-2. **TODO 标题。** TODO：……
+1. **No module named pytest** pytest 用的不是 .venv 的 python（conda 3.12 / 系统 3.11）且Pylance 报“无法解析导入 pytest”，以后固定用 ..\.venv\Scripts\python.exe -m pytest，或者先激活再敲
+2. **failed 没初始化** UnboundLocalError；函数返回值从 2 个变 3 个后，测试和调用方要跟着改，函数开头把计数器都初始化，改返回值时全局搜调用方
 
 ### 第 6 周（2026-12-29 ~ 2027-01-02）
 
 现在**不查资料**也能写出：
 
-<!-- TODO: 写 3 条。每条写「能独立写出什么」并挂上对应文件，不要写感想 -->
 
-- TODO：……
-- TODO：……
-- TODO：……
+- 能用 numpy 数组代替 for 循环做批量运算（`numpy_basics.py`）
+- 能用 pandas 读表、加列、筛选、分组聚合（`pandas_basics.py`，`pandas_practice.py`）
+- 能写滑动窗口/双指针/O(n) 集合解法（`011_container_with_most_water.py`，`049_group_anagrams.py`）
 
 踩过的坑（写下来防止复发）：
 
-<!-- TODO: 写 2~4 条。每条格式：**一句话标题。** 现象 + 原因 + 改法 -->
 
-1. **TODO 标题。** TODO：……
-2. **TODO 标题。** TODO：……
+1. **requirements.txt 过期** numpy 装了但清单里没有；用 > 重定向还会写成 UTF-16，装完包立刻重新 freeze；用 | Set-Content -Encoding ascii，别用 >
+2. **pandas 任务 5 把 value_counts() 当成“按 revenue 排序”** value_counts 是计数，不是排序；还漏了 head(3)，记清 value_counts 是计数，排序用 sort_values(...).head(3)
 
 ## 已知问题
 
