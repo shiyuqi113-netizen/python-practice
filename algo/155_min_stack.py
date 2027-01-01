@@ -47,3 +47,12 @@ class MinStack:
         return self.stack[-1]
     def get_min(self):
         return self.min_stack[-1]   
+
+ms = MinStack()
+ms.push(-2)
+ms.push(0)
+ms.push(-3)
+print(ms.get_min())    # -3
+ms.pop()
+print(ms.top())        # 0
+print(ms.get_min())    # -2
