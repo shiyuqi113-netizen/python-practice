@@ -110,8 +110,8 @@ pip install -r requirements.txt
 踩过的坑（写下来防止复发）：
 
 
-1. **No module named pytest** pytest 用的不是 .venv 的 python（conda 3.12 / 系统 3.11）且Pylance 报“无法解析导入 pytest”，以后固定用 ..\.venv\Scripts\python.exe -m pytest，或者先激活再敲
-2. **failed 没初始化** UnboundLocalError；函数返回值从 2 个变 3 个后，测试和调用方要跟着改，函数开头把计数器都初始化，改返回值时全局搜调用方
+1. **No module named pytest** pytest 用的不是 .venv 的 python（conda 3.12 / 系统 3.11）且Pylance 报“无法解析导入 pytest”，改法：以后固定用 ..\.venv\Scripts\python.exe -m pytest，或者先激活再敲
+2. **failed 没初始化** UnboundLocalError；函数返回值从 2 个变 3 个后，测试和调用方要跟着改，改法：函数开头把计数器都初始化，改返回值时全局搜调用方
 
 ### 第 6 周（2026-12-29 ~ 2027-01-02）
 
@@ -125,8 +125,8 @@ pip install -r requirements.txt
 踩过的坑（写下来防止复发）：
 
 
-1. **requirements.txt 过期** numpy 装了但清单里没有；用 > 重定向还会写成 UTF-16，装完包立刻重新 freeze；用 | Set-Content -Encoding ascii，别用 >
-2. **pandas 任务 5 把 value_counts() 当成“按 revenue 排序”** value_counts 是计数，不是排序；还漏了 head(3)，记清 value_counts 是计数，排序用 sort_values(...).head(3)
+1. **requirements.txt 过期** numpy 装了但清单里没有；用 > 重定向还会写成 UTF-16，改法：装完包立刻重新 freeze；用 | Set-Content -Encoding ascii，别用 >
+2. **pandas 任务 5 把 value_counts() 当成“按 revenue 排序”** value_counts 是计数，不是排序；还漏了 head(3)，改法：记清 value_counts 是计数，排序用 sort_values(...).head(3)
 
 ## 已知问题
 
